@@ -1,4 +1,4 @@
-alert("JS connected");
+//alert("JS connected");
 
 //Represents entire HTML page and HTML element find by Id which is in html 
 const pokemonList = document.getElementById("pokemonList");
@@ -31,10 +31,17 @@ async function getPokemons() {
         // img url geting from api . Browser downloads and shows image.
         // Creates details page link.
         card.innerHTML = `
-            <img src="${pokemonData.sprites.front_default}" alt="">
+            <div class="img-box">
+            <img 
+                src="${pokemonData.sprites.other['official-artwork'].front_default}" 
+                alt="${pokemon.name}">
+            </div>
+
             <h2>${pokemon.name}</h2>
-            <a href="details.html?id=${pokemonData.id}">View Details</a>
-        `;
+
+            <a href="details.html?id=${pokemonData.id}">
+               View Details
+            </a> `;
 
         pokemonList.appendChild(card);
     }

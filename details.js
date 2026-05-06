@@ -13,7 +13,7 @@ const queryString = window.location.search;
 
 const id = queryString.split("=")[1];
 
-console.log(id);
+//console.log(id);
 
 
 // Function to get pokemon details
@@ -27,29 +27,36 @@ async function getPokemonDetails() {
 
     // Show data on screen
     //Browser render the image 
-    pokemonDetails.innerHTML = `
-    
+  pokemonDetails.innerHTML = `
 
-        <img src="${pokemon.sprites.front_default}" alt="">
+   
+
+        <a href="index.html" class="back-btn">
+            ← Back
+        </a>
+
+        <div class="details-img-box">
+            <img 
+                src="${pokemon.sprites.other['official-artwork'].front_default}" 
+                alt="${pokemon.name}"
+                class="pokemon-img"
+            >
+        </div>
 
         <h1>${pokemon.name}</h1>
 
-        <p>
-            <strong>Height:</strong> ${pokemon.height}
-        </p>
+        <div class="details-info">
+            <p><strong>Height:</strong> ${pokemon.height}</p>
 
-        <p>
-            <strong>Weight:</strong> ${pokemon.weight}
-        </p>
+            <p><strong>Weight:</strong> ${pokemon.weight}</p>
 
-        <p>
-            <strong>Type:</strong> ${pokemon.types[0].type.name}
-        </p>
+            <p><strong>Type:</strong> ${pokemon.types[0].type.name}</p>
 
-        <p>
-            <strong>Ability:</strong> ${pokemon.abilities[0].ability.name}
-        </p>
-    `;
+            <p><strong>Ability:</strong> ${pokemon.abilities[0].ability.name}</p>
+        </div>
+
+   
+`;
 }
 
 // Call function
